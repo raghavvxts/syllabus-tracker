@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syllabus Checker</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-muted: #f0eee8;
+      --ink: #1a1a18;
+      --ink-muted: #626059;
+      --border: #dfddd4;
+      --accent: #1d4ed8;
+      --accent-soft: #e8eefc;
+      --done-ink: #7a776e;
+      --mark: #b91c1c;
+      --mark-bg: #fef2f2;
+      --mark-border: #fecaca;
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141413;
+        --surface: #1d1d1b;
+        --surface-muted: #262623;
+        --ink: #eceae4;
+        --ink-muted: #a19e95;
+        --border: #2f2f2b;
+        --accent: #60a5fa;
+        --accent-soft: #1e293b;
+        --done-ink: #737068;
+        --mark: #f87171;
+        --mark-bg: #2a1617;
+        --mark-border: #5c2325;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    html {
+      scrollbar-color: var(--border) transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      caret-color: var(--accent);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin: 0;
+    }
+
+    .meta-summary {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .subject-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .subject-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 550;
+      cursor: pointer;
+    }
+
+    .subject-tab:hover {
+      background: var(--surface-muted);
+    }
+
+    .subject-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    .subject-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+    }
+
+    .subject-tab.active .subject-pill {
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 180ms ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill {
+        transition: none;
+      }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--surface-muted);
+    }
+
+    button:focus-visible,
+    input[type="checkbox"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      font-family: inherit;
+      font-size: 0.84rem;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--ink);
+      min-width: 180px;
+    }
+
+    .search-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .modules {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .module-card,
+    .placeholder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .placeholder-card {
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .placeholder-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .placeholder-card p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .module-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .module-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .module-title {
+      font-size: 1rem;
+      font-weight: 650;
+      text-wrap: balance;
+      margin: 0;
+    }
+
+    .module-hours {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .module-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .module-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .topic-list {
+      list-style: none;
+      margin: 0;
+      padding: 4px 0;
+    }
+
+    .topic-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topic-item:last-child {
+      border-bottom: none;
+    }
+
+    .topic-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 18px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 140ms ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .topic-label {
+        transition: none;
+      }
+    }
+
+    .topic-label:hover {
+      background: var(--surface-muted);
+    }
+
+    .topic-checkbox {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .topic-text {
+      flex: 1;
+      max-width: 72ch;
+      font-size: 0.95rem;
+    }
+
+    .topic-item.is-done .topic-text {
+      text-decoration: line-through;
+      color: var(--done-ink);
+    }
+
+    .topic-item.is-deleted {
+      background: var(--mark-bg);
+    }
+
+    .topic-item.is-deleted .topic-text {
+      color: var(--mark);
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    .topic-item.is-deleted .topic-label:hover {
+      filter: brightness(0.97);
+    }
+
+    .deleted-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--mark);
+      border: 1px solid var(--mark-border);
+      background: var(--surface);
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .empty-state {
+      padding: 20px 18px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .toolbar, .module-controls button, .subject-tabs {
+        display: none;
+      }
+      .module-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-row">
+        <h1>Syllabus Checker</h1>
+        <span class="meta-summary" id="hoursSummary"></span>
+      </div>
+
+      <nav class="subject-tabs" id="subjectTabs" aria-label="Subjects"></nav>
+
+      <div class="progress-card" id="progressCard">
+        <div class="progress-top">
+          <span id="overallLabel">Active Syllabus Progress</span>
+          <span class="meta-summary" id="overallStats">0 / 0 active completed (0%)</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="overallBar"></div>
+        </div>
+      </div>
+
+      <div class="toolbar" id="toolbar">
+        <div class="filters" role="group" aria-label="Filter topics">
+          <button type="button" data-filter="all" class="active">All</button>
+          <button type="button" data-filter="active">Active Syllabus</button>
+          <button type="button" data-filter="remaining">Remaining</button>
+          <button type="button" data-filter="completed">Completed</button>
+          <button type="button" data-filter="deleted">Deleted Syllabus</button>
+        </div>
+        <div class="actions">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Filter topics..."
+            aria-label="Search syllabus topics"
+          />
+          <button type="button" id="resetBtn">Reset Subject</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="modules" id="modulesRoot"></main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "syllabus_checker_state_v1";
+    const LEGACY_STORAGE_KEY = "toc_syllabus_checklist_v1";
+
+    const SUBJECTS = [
+      {
+        id: "automata",
+        name: "Automata",
+        subtitle: "Theory of Computation",
+        modules: [
+          {
+            id: "m1",
+            module: "Module I",
+            title: "Finite Automata & Regular Languages",
+            hours: 12,
+            topics: [
+              { id: "m1-01", text: "Introduction" },
+              { id: "m1-02", text: "Sets, Relation, and Functions" },
+              { id: "m1-03", text: "Mathematical Logics" },
+              { id: "m1-04", text: "Formal Languages" },
+              { id: "m1-05", text: "Language Classification" },
+              { id: "m1-06", text: "Finite Automata: Finite State Machine" },
+              { id: "m1-07", text: "DFA" },
+              { id: "m1-08", text: "NFA" },
+              { id: "m1-09", text: "epsilon-NFA" },
+              { id: "m1-10", text: "Equivalence between NFA to DFA" },
+              { id: "m1-11", text: "Equivalence between epsilon-NFA to DFA" },
+              { id: "m1-12", text: "Minimization of DFA" },
+              { id: "m1-13", text: "Regular Language" },
+              { id: "m1-14", text: "Regular Expression" },
+              { id: "m1-15", text: "Regular Expression to Finite Automata" },
+              { id: "m1-16", text: "Finite Automata to Regular Expression" },
+              { id: "m1-17", text: "Arden's Theorem" },
+              { id: "m1-18", text: "State Elimination Method" },
+              { id: "m1-19", text: "Pumping Lemma" },
+              { id: "m1-20", text: "Closure Properties of Regular Languages" },
+              { id: "m1-21", text: "Decision Properties of Regular Languages" },
+              { id: "m1-22", text: "Finite Automata with Output" },
+              { id: "m1-23", text: "Mealy Machine" },
+              { id: "m1-24", text: "Moore Machine" },
+              { id: "m1-25", text: "Equivalence between Mealy and Moore Machine" },
+              { id: "m1-26", text: "Properties and Limitation of FSM" }
+            ]
+          },
+          {
+            id: "m2",
+            module: "Module II",
+            title: "Context-Free Grammars & Pushdown Automata",
+            hours: 9,
+            topics: [
+              { id: "m2-01", text: "Context Free Grammar" },
+              { id: "m2-02", text: "Context Free Language" },
+              { id: "m2-03", text: "Regular Grammar" },
+              { id: "m2-04", text: "Left and Right Associative Grammar" },
+              { id: "m2-05", text: "Left Derivation and Right Derivation" },
+              { id: "m2-06", text: "Removal of Ambiguity in Grammar" },
+              { id: "m2-07", text: "Normalization of Grammar" },
+              { id: "m2-08", text: "CNF" },
+              { id: "m2-09", text: "GNF" },
+              { id: "m2-10", text: "Deterministic Push Down Automata" },
+              { id: "m2-11", text: "Non-Deterministic Push Down Automata" },
+              { id: "m2-12", text: "Comparison between DPDA and NPDA" },
+              { id: "m2-13", text: "Pumping Lemma for CFG" },
+              { id: "m2-14", text: "Closure Properties of CFG" },
+              { id: "m2-15", text: "Context Sensitive Grammar" }
+            ]
+          },
+          {
+            id: "m3",
+            module: "Module III",
+            title: "Turing Machines & Decidability",
+            hours: 11,
+            topics: [
+              { id: "m3-01", text: "Turing Machine: Definition and Design" },
+              { id: "m3-02", text: "Church-Turing Thesis" },
+              { id: "m3-03", text: "State Transition Diagram for Turing Machine" },
+              { id: "m3-04", text: "Un-restricted Grammar", deleted: true },
+              { id: "m3-05", text: "Universal Turing Machine" },
+              { id: "m3-06", text: "Combining Turing Machines", deleted: true },
+              { id: "m3-07", text: "Variations of Turing Machine", deleted: true },
+              { id: "m3-08", text: "Multi stack PDA", deleted: true },
+              { id: "m3-09", text: "Multi-tape TMs", deleted: true },
+              { id: "m3-10", text: "Single sided infinite tape TMs", deleted: true },
+              { id: "m3-11", text: "Nondeterministic TMs", deleted: true },
+              { id: "m3-12", text: "Multi-head TMs", deleted: true },
+              { id: "m3-13", text: "Post Correspondence Problem" },
+              { id: "m3-14", text: "Halting Problem" },
+              { id: "m3-15", text: "Enumerability of TMs", deleted: true },
+              { id: "m3-16", text: "Acceptability of TMs", deleted: true },
+              { id: "m3-17", text: "Decidability of TMs", deleted: true },
+              { id: "m3-18", text: "Rice Theorem" },
+              { id: "m3-19", text: "Chomsky Hierarchy" },
+              { id: "m3-20", text: "Diagonalization", deleted: true }
+            ]
+          },
+          {
+            id: "m4",
+            module: "Module IV",
+            title: "Computational Complexity & Probabilistic / Modern Models",
+            hours: 10,
+            topics: [
+              { id: "m4-01", text: "Computational Complexity: The concept of a reduction" },
+              { id: "m4-02", text: "P, NP, and NP-completeness" },
+              { id: "m4-03", text: "NP-Hardness" },
+              { id: "m4-04", text: "The Cook-Levin Theorem", deleted: true },
+              { id: "m4-05", text: "Space Complexity Classes (PSPACE and NPSPACE)", deleted: true },
+              { id: "m4-06", text: "Probabilistic State Automaton" },
+              { id: "m4-07", text: "Markov Chain Model" },
+              { id: "m4-08", text: "Probabilistic Turing machine", deleted: true },
+              { id: "m4-09", text: "Cellular Automata", deleted: true },
+              { id: "m4-10", text: "Quantum Computing", deleted: true }
+            ]
+          }
+        ]
+      },
+      {
+        id: "nlp",
+        name: "Natural Language Processing",
+        subtitle: "NLP",
+        modules: []
+      }
+    ];
+
+    let state = loadState();
+    let activeSubjectId = state.activeSubjectId || SUBJECTS[0].id;
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            activeSubjectId: parsed.activeSubjectId || SUBJECTS[0].id,
+            checkedBySubject: parsed.checkedBySubject || {}
+          };
+        }
+        const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacy) {
+          return {
+            activeSubjectId: "automata",
+            checkedBySubject: { automata: JSON.parse(legacy) }
+          };
+        }
+      } catch {
+        // Ignore storage errors
+      }
+      return { activeSubjectId: SUBJECTS[0].id, checkedBySubject: {} };
+    }
+
+    function saveState() {
+      try {
+        state.activeSubjectId = activeSubjectId;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore quota / private mode errors
+      }
+    }
+
+    function getCheckedMap(subjectId) {
+      if (!state.checkedBySubject[subjectId]) {
+        state.checkedBySubject[subjectId] = {};
+      }
+      return state.checkedBySubject[subjectId];
+    }
+
+    function getSubjectStats(subject) {
+      const checkedMap = getCheckedMap(subject.id);
+      let active = 0;
+      let activeDone = 0;
+      let deleted = 0;
+      let hours = 0;
+      for (const mod of subject.modules) {
+        hours += mod.hours;
+        for (const t of mod.topics) {
+          if (t.deleted) {
+            deleted++;
+          } else {
+            active++;
+            if (checkedMap[t.id]) activeDone++;
+          }
+        }
+      }
+      return { active, activeDone, deleted, hours };
+    }
+
+    function matchesFilter(topic, checkedMap) {
+      const done = Boolean(checkedMap[topic.id]);
+      if (activeFilter === "active" && topic.deleted) return false;
+      if (activeFilter === "remaining" && (done || topic.deleted)) return false;
+      if (activeFilter === "completed" && !done) return false;
+      if (activeFilter === "deleted" && !topic.deleted) return false;
+      if (searchQuery && !topic.text.toLowerCase().includes(searchQuery)) return false;
+      return true;
+    }
+
+    function renderTabs() {
+      const tabsRoot = document.getElementById("subjectTabs");
+      tabsRoot.innerHTML = "";
+      for (const subject of SUBJECTS) {
+        const stats = getSubjectStats(subject);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "subject-tab" + (subject.id === activeSubjectId ? " active" : "");
+        btn.addEventListener("click", () => {
+          activeSubjectId = subject.id;
+          saveState();
+          render();
+        });
+
+        const label = document.createElement("span");
+        label.textContent = subject.name;
+
+        const pill = document.createElement("span");
+        pill.className = "subject-pill";
+        pill.textContent = subject.modules.length
+          ? `${stats.activeDone}/${stats.active}`
+          : "Pending";
+
+        btn.append(label, pill);
+        tabsRoot.appendChild(btn);
+      }
+    }
+
+    function render() {
+      renderTabs();
+
+      const subject = SUBJECTS.find((s) => s.id === activeSubjectId) || SUBJECTS[0];
+      const checkedMap = getCheckedMap(subject.id);
+      const stats = getSubjectStats(subject);
+
+      const hoursSummary = document.getElementById("hoursSummary");
+      const progressCard = document.getElementById("progressCard");
+      const toolbar = document.getElementById("toolbar");
+      const root = document.getElementById("modulesRoot");
+      root.innerHTML = "";
+
+      if (subject.modules.length === 0) {
+        hoursSummary.textContent = `${subject.name} · Syllabus not added yet`;
+        progressCard.style.display = "none";
+        toolbar.style.display = "none";
+
+        const card = document.createElement("section");
+        card.className = "placeholder-card";
+        const h2 = document.createElement("h2");
+        h2.textContent = `${subject.name} syllabus coming next`;
+        const p = document.createElement("p");
+        p.textContent = "Share the syllabus modules and topics for this subject to populate its checklist.";
+        card.append(h2, p);
+        root.appendChild(card);
+        return;
+      }
+
+      progressCard.style.display = "";
+      toolbar.style.display = "";
+      hoursSummary.textContent = `${subject.name} · ${subject.modules.length} Modules · ${stats.hours} Contact Hours`;
+
+      for (const mod of subject.modules) {
+        const activeTopics = mod.topics.filter((t) => !t.deleted);
+        const deletedCount = mod.topics.length - activeTopics.length;
+        const modActiveDone = activeTopics.filter((t) => checkedMap[t.id]).length;
+        const visibleTopics = mod.topics.filter((t) => matchesFilter(t, checkedMap));
+
+        const card = document.createElement("section");
+        card.className = "module-card";
+        card.setAttribute("aria-labelledby", `heading-${mod.id}`);
+
+        const header = document.createElement("div");
+        header.className = "module-header";
+
+        const titleGroup = document.createElement("div");
+        titleGroup.className = "module-title-group";
+
+        const badge = document.createElement("span");
+        badge.className = "module-badge";
+        badge.textContent = mod.module;
+
+        const title = document.createElement("h2");
+        title.className = "module-title";
+        title.id = `heading-${mod.id}`;
+        title.textContent = mod.title;
+
+        const hours = document.createElement("span");
+        hours.className = "module-hours";
+        hours.textContent = `${String(mod.hours).padStart(2, "0")} hrs`;
+
+        titleGroup.append(badge, title, hours);
+
+        const controls = document.createElement("div");
+        controls.className = "module-controls";
+
+        const count = document.createElement("span");
+        count.className = "module-count";
+        count.textContent = deletedCount
+          ? `${modActiveDone}/${activeTopics.length} active · ${deletedCount} deleted`
+          : `${modActiveDone}/${activeTopics.length}`;
+
+        const allModDone = modActiveDone === activeTopics.length;
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.textContent = allModDone ? "Uncheck active" : "Complete active";
+        toggleBtn.addEventListener("click", () => {
+          for (const t of activeTopics) {
+            if (allModDone) delete checkedMap[t.id];
+            else checkedMap[t.id] = true;
+          }
+          saveState();
+          render();
+        });
+
+        controls.append(count, toggleBtn);
+        header.append(titleGroup, controls);
+        card.appendChild(header);
+
+        if (visibleTopics.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No topics match the current filter.";
+          card.appendChild(empty);
+        } else {
+          const list = document.createElement("ul");
+          list.className = "topic-list";
+
+          for (const topic of visibleTopics) {
+            const done = Boolean(checkedMap[topic.id]);
+            const li = document.createElement("li");
+            li.className = "topic-item" +
+              (done ? " is-done" : "") +
+              (topic.deleted ? " is-deleted" : "");
+
+            const label = document.createElement("label");
+            label.className = "topic-label";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "topic-checkbox";
+            checkbox.checked = done;
+            checkbox.addEventListener("change", () => {
+              if (checkbox.checked) checkedMap[topic.id] = true;
+              else delete checkedMap[topic.id];
+              saveState();
+              render();
+            });
+
+            const span = document.createElement("span");
+            span.className = "topic-text";
+            span.textContent = topic.text;
+
+            label.append(checkbox, span);
+
+            if (topic.deleted) {
+              const tag = document.createElement("span");
+              tag.className = "deleted-tag";
+              tag.textContent = "Deleted Syllabus";
+              label.appendChild(tag);
+            }
+
+            li.appendChild(label);
+            list.appendChild(li);
+          }
+
+          card.appendChild(list);
+        }
+
+        root.appendChild(card);
+      }
+
+      const pct = stats.active ? Math.round((stats.activeDone / stats.active) * 100) : 0;
+      document.getElementById("overallStats").textContent =
+        `${stats.activeDone} / ${stats.active} active completed (${pct}%) · ${stats.deleted} deleted`;
+      document.getElementById("overallBar").style.width = `${pct}%`;
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach((b) =>
+          b.classList.toggle("active", b === btn)
+        );
+        render();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const checkedMap = getCheckedMap(activeSubjectId);
+      if (Object.keys(checkedMap).length === 0) return;
+      if (confirm("Clear all completed ticks for this subject?")) {
+        state.checkedBySubject[activeSubjectId] = {};
+        saveState();
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
