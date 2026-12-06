@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Syllabus Checker</title>
+  <meta name="description" content="Track completed and deleted syllabus topics across Automata and Natural Language Processing." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://syllabuschecker.vercel.app/" />
+  <meta property="og:title" content="Syllabus Checker" />
+  <meta property="og:description" content="Track completed and deleted syllabus topics across Automata and Natural Language Processing." />
+  <meta property="og:image" content="https://syllabuschecker.vercel.app/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Syllabus Checker" />
+  <meta name="twitter:description" content="Track completed and deleted syllabus topics across Automata and Natural Language Processing." />
+  <meta name="twitter:image" content="https://syllabuschecker.vercel.app/logo.png" />
   <style>
     :root {
       --bg: #f6f5f1;
@@ -78,10 +90,23 @@
     .title-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      flex-shrink: 0;
     }
 
     h1 {
@@ -443,7 +468,10 @@
   <div class="container">
     <header>
       <div class="title-row">
-        <h1>Syllabus Checker</h1>
+        <div class="brand">
+          <img src="/favicon.svg" alt="" class="brand-logo" width="30" height="30" />
+          <h1>Syllabus Checker</h1>
+        </div>
         <span class="meta-summary" id="hoursSummary"></span>
       </div>
 
