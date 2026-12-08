@@ -725,12 +725,24 @@
         id: "nlp",
         name: "Natural Language Processing",
         subtitle: "NLP",
+        prepGuide: {
+          title: "NLP Preparation Guidelines & Module Focus",
+          tutorials: [
+            "Prioritize Modules II and III for deeper conceptual and numerical/architecture practice.",
+            "Revise Module I preprocessing/language models and Module IV generative/summarization architectures."
+          ],
+          rules: [
+            "Focus more on Module II (Text Normalization, Code-mix text, Vector Space Model, TF-IDF, Word2Vec/CBOW, GloVe, Doc2Vec) and Module III (RNNs, Vanishing/Exploding Gradients, LSTM, GRU, Seq2Seq, Transformers, BERT, POS Tagging, NER).",
+            "Keep Module I (Tokenization, Stemming, Lemmatization, N-grams, WordNet, HMMs) and Module IV (LSA, MT, Attention, GPT/ALBERT/RoBERTa, Summarization) clear on core concepts."
+          ]
+        },
         modules: [
           {
             id: "nlp-m1",
             module: "Module I",
             title: "NLP Foundations & Language Modeling",
             hours: 8,
+            tip: "Revise core fundamentals: Tokenization, Stemming vs Lemmatization, N-grams, WordNet/Synsets, and Hidden Markov Models.",
             topics: [
               { id: "nlp-m1-01", text: "Natural Language Processing: Need, applications, industry demand" },
               { id: "nlp-m1-02", text: "Challenges in NLP: Ambiguity in language" },
@@ -759,6 +771,7 @@
             module: "Module II",
             title: "Text Normalization & Word Representations",
             hours: 7,
+            tip: "High emphasis: focus on Text/Script Normalization, Code-mix handling, TF-IDF, Vector Space Model, Word2Vec (CBOW), GloVe, and Doc2Vec.",
             topics: [
               { id: "nlp-m2-01", text: "NLTK (Natural Language Toolkit for Indic Languages)" },
               { id: "nlp-m2-02", text: "Text normalization" },
@@ -785,6 +798,7 @@
             module: "Module III",
             title: "Deep Learning, Transformers & Sequence Tasks",
             hours: 8,
+            tip: "High emphasis: focus on RNNs, Vanishing/Exploding Gradients, LSTM, GRU, Seq2Seq, Transformers, BERT, POS tagging, and NER.",
             topics: [
               { id: "nlp-m3-01", text: "Neural Networks for text" },
               { id: "nlp-m3-02", text: "Recurrent Neural Networks" },
@@ -811,6 +825,7 @@
             module: "Module IV",
             title: "Topic Modeling, Translation, LLMs & Summarization",
             hours: 7,
+            tip: "Focus on core concepts: Topic Modeling/LSA, SMT vs NMT, Self-Attention, GPT/ALBERT/RoBERTa, and Extractive vs Abstractive Summarization.",
             topics: [
               { id: "nlp-m4-01", text: "Topic Modeling" },
               { id: "nlp-m4-02", text: "Latent Semantic Analysis" },
