@@ -737,6 +737,86 @@
             ]
           }
         ]
+      },
+      {
+        id: "mlops",
+        name: "MLOps",
+        subtitle: "SCSE3040 Machine Learning Operations",
+        modules: [
+          {
+            id: "mlops-m1",
+            module: "Module I",
+            title: "Introduction to MLOps, Data Foundations and Data Cascades",
+            hours: 8,
+            topics: [
+              { id: "mlops-m1-01", text: "History and evolution of MLOps" },
+              { id: "mlops-m1-02", text: "Core principles and lifecycle of production machine learning" },
+              { id: "mlops-m1-03", text: "DevOps to MLOps: bridging Data Science, DevOps and Engineering roles" },
+              { id: "mlops-m1-04", text: "Machine learning bridge: model families, train/test methodology, evaluation metrics, model artifacts" },
+              { id: "mlops-m1-05", text: "AutoML (demonstration)" },
+              { id: "mlops-m1-06", text: "Data Cascades in high-stakes AI: physical-world brittleness, domain drift, goodness-of-fit versus goodness-of-data" },
+              { id: "mlops-m1-07", text: "Data collection, ingestion and schema validation" },
+              { id: "mlops-m1-08", text: "Version control philosophy: Git and collaborative workflows" },
+              { id: "mlops-m1-09", text: "Data versioning with DVC" }
+            ]
+          },
+          {
+            id: "mlops-m2",
+            module: "Module II",
+            title: "Software Engineering, Experiment Tracking and Model Serving",
+            hours: 8,
+            topics: [
+              { id: "mlops-m2-01", text: "Software development paradigms for ML applications: OOP, project structuring, code refactoring" },
+              { id: "mlops-m2-02", text: "Configuration management with YAML" },
+              { id: "mlops-m2-03", text: "Software testing for ML with pytest" },
+              { id: "mlops-m2-04", text: "Experiment tracking: logging parameters, metrics and artifacts" },
+              { id: "mlops-m2-05", text: "Experiment management with MLflow (local SQLite-backed tracking server)" },
+              { id: "mlops-m2-06", text: "MLflow Model Registry and model lifecycle management" },
+              { id: "mlops-m2-07", text: "Model serving fundamentals: REST architecture, JSON payloads, HTTP methods" },
+              { id: "mlops-m2-08", text: "Native serving with mlflow models serve" },
+              { id: "mlops-m2-09", text: "Building model APIs with FastAPI" },
+              { id: "mlops-m2-10", text: "ML API deployment on cloud platforms: overview of AWS (SageMaker) and GCP (Vertex AI)" },
+              { id: "mlops-m2-11", text: "Practical no-cost deployment paths" }
+            ]
+          },
+          {
+            id: "mlops-m3",
+            module: "Module III",
+            title: "Containerization and Multi-Service Orchestration",
+            hours: 7,
+            topics: [
+              { id: "mlops-m3-01", text: "Reproducible environments and the ‘works on my machine’ problem" },
+              { id: "mlops-m3-02", text: "Containers versus virtual machines" },
+              { id: "mlops-m3-03", text: "Container images, layers and the Dockerfile" },
+              { id: "mlops-m3-04", text: "Containerizing the ML service" },
+              { id: "mlops-m3-05", text: "Docker networking and volumes" },
+              { id: "mlops-m3-06", text: "Multi-container orchestration with Docker Compose" },
+              { id: "mlops-m3-07", text: "Composing the ML stack: tracking server and model-serving API" },
+              { id: "mlops-m3-08", text: "ML deployment pipeline patterns: data, model and deploy pipelines" },
+              { id: "mlops-m3-09", text: "Logging fundamentals for containerized ML services" },
+              { id: "mlops-m3-10", text: "Kubernetes: conceptual overview of production orchestration (control plane, nodes, pods, scaling)" }
+            ]
+          },
+          {
+            id: "mlops-m4",
+            module: "Module IV",
+            title: "CI/CD Automation, Monitoring and Responsible MLOps",
+            hours: 7,
+            topics: [
+              { id: "mlops-m4-01", text: "CI/CD for machine learning: automated testing, building and deployment" },
+              { id: "mlops-m4-02", text: "Automated tests for data schemas and model input/output" },
+              { id: "mlops-m4-03", text: "YAML-based pipeline structures with GitHub Actions" },
+              { id: "mlops-m4-04", text: "Brief perspective on Jenkins, ArgoCD and GitLab CI" },
+              { id: "mlops-m4-05", text: "Workflow automation with Apache Airflow: DAGs, operators, scheduling" },
+              { id: "mlops-m4-06", text: "Introduction to streaming concepts with Kafka" },
+              { id: "mlops-m4-07", text: "Model monitoring: concept drift versus data drift" },
+              { id: "mlops-m4-08", text: "Drift detection with Evidently AI" },
+              { id: "mlops-m4-09", text: "Unified monitoring: logging drift metrics to MLflow" },
+              { id: "mlops-m4-10", text: "Grafana dashboards (demonstration)" },
+              { id: "mlops-m4-11", text: "Responsible MLOps: bias, ethics and production-readiness audits, Retraining" }
+            ]
+          }
+        ]
       }
     ];
 
