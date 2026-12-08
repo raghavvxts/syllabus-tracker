@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Syllabus Checker</title>
-  <meta name="description" content="Track completed and deleted syllabus topics across Automata and Natural Language Processing." />
+  <meta name="description"
+    content="Track completed and deleted syllabus topics across Automata and Natural Language Processing." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/logo.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://syllabuschecker.vercel.app/" />
   <meta property="og:title" content="Syllabus Checker" />
-  <meta property="og:description" content="Track completed and deleted syllabus topics across Automata and Natural Language Processing." />
+  <meta property="og:description"
+    content="Track completed and deleted syllabus topics across Automata and Natural Language Processing." />
   <meta property="og:image" content="https://syllabuschecker.vercel.app/logo.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Syllabus Checker" />
-  <meta name="twitter:description" content="Track completed and deleted syllabus topics across Automata and Natural Language Processing." />
+  <meta name="twitter:description"
+    content="Track completed and deleted syllabus topics across Automata and Natural Language Processing." />
   <meta name="twitter:image" content="https://syllabuschecker.vercel.app/logo.png" />
   <style>
     :root {
@@ -65,7 +69,8 @@
       scrollbar-color: var(--border) transparent;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       overflow-x: clip;
@@ -443,6 +448,78 @@
       letter-spacing: 0.03em;
     }
 
+    .tutorial-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .prep-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .prep-details summary {
+      padding: 12px 18px;
+      font-weight: 650;
+      font-size: 0.92rem;
+      cursor: pointer;
+      background: var(--surface-muted);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .prep-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .prep-body {
+      padding: 14px 18px;
+      display: grid;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .prep-body h3 {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+
+    .prep-body ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-muted);
+    }
+
+    .prep-body li + li {
+      margin-top: 4px;
+    }
+
+    .module-tip {
+      padding: 9px 18px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .module-tip strong {
+      color: var(--ink);
+    }
+
     .empty-state {
       padding: 20px 18px;
       text-align: center;
@@ -455,15 +532,20 @@
         background: #fff;
         color: #000;
       }
-      .toolbar, .module-controls button, .subject-tabs {
+
+      .toolbar,
+      .module-controls button,
+      .subject-tabs {
         display: none;
       }
+
       .module-card {
         break-inside: avoid;
       }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
     <header>
@@ -496,13 +578,8 @@
           <button type="button" data-filter="deleted">Deleted Syllabus</button>
         </div>
         <div class="actions">
-          <input
-            type="search"
-            id="searchInput"
-            class="search-input"
-            placeholder="Filter topics..."
-            aria-label="Search syllabus topics"
-          />
+          <input type="search" id="searchInput" class="search-input" placeholder="Filter topics..."
+            aria-label="Search syllabus topics" />
           <button type="button" id="resetBtn">Reset Subject</button>
         </div>
       </div>
@@ -520,16 +597,31 @@
         id: "automata",
         name: "Automata",
         subtitle: "CSET302 · Automata Theory and Computability",
+        prepGuide: {
+          title: "CSET302 End-Term Instructions, Tutorial Sheets & Preparation Rules",
+          tutorials: [
+            "Two additional tutorial sheets (with solutions) are on the LMS covering: Pushdown Automata (PDA), CNF, GNF, Removal of Ambiguity in Grammar, Turing Machine Construction, Post Correspondence Problem (PCP), and NP-Completeness.",
+            "Attempt all tutorial questions independently before referring to the provided solutions."
+          ],
+          rules: [
+            "Prepare all four modules comprehensively, with particular emphasis on Modules II and III.",
+            "Thoroughly revise Module I and focus on the fundamental concepts of Module IV.",
+            "Go through all relevant lecture PPTs and practice every question and example in them.",
+            "Practice all semester tutorial sheets plus both additional LMS tutorial sheets.",
+            "Do not restrict preparation to the additional tutorial sheets alone—build comprehensive understanding with regular problem-solving."
+          ]
+        },
         modules: [
           {
             id: "m1",
             module: "Module I",
             title: "Finite Automata & Regular Languages",
             hours: 12,
+            tip: "Thoroughly revise: DFA/NFA/ε-NFA conversions, DFA minimization, RE ↔ FA (Arden's Theorem & State Elimination), Pumping Lemma, and Mealy/Moore equivalence.",
             topics: [
-              { id: "m1-01", text: "Introduction", deleted: true },
-              { id: "m1-02", text: "Sets, Relation, and Functions", deleted: true },
-              { id: "m1-03", text: "Mathematical Logics", deleted: true },
+              { id: "m1-01", text: "Introduction" },
+              { id: "m1-02", text: "Sets, Relation, and Functions" },
+              { id: "m1-03", text: "Mathematical Logics" },
               { id: "m1-04", text: "Formal Languages" },
               { id: "m1-05", text: "Language Classification" },
               { id: "m1-06", text: "Finite Automata: Finite State Machine" },
@@ -560,18 +652,19 @@
             module: "Module II",
             title: "Context-Free Grammars & Pushdown Automata",
             hours: 9,
+            tip: "High emphasis for End-Term: practice Ambiguity Removal, CNF, GNF, and PDA (DPDA vs NPDA) — all covered in the Additional LMS Tutorial Sheets.",
             topics: [
               { id: "m2-01", text: "Context Free Grammar" },
               { id: "m2-02", text: "Context Free Language" },
               { id: "m2-03", text: "Regular Grammar" },
               { id: "m2-04", text: "Left and Right Associative Grammar" },
               { id: "m2-05", text: "Left Derivation and Right Derivation" },
-              { id: "m2-06", text: "Removal of Ambiguity in Grammar" },
+              { id: "m2-06", text: "Removal of Ambiguity in Grammar", tutorial: true },
               { id: "m2-07", text: "Normalization of Grammar" },
-              { id: "m2-08", text: "CNF" },
-              { id: "m2-09", text: "GNF" },
-              { id: "m2-10", text: "Deterministic Push Down Automata" },
-              { id: "m2-11", text: "Non-Deterministic Push Down Automata" },
+              { id: "m2-08", text: "CNF", tutorial: true },
+              { id: "m2-09", text: "GNF", tutorial: true },
+              { id: "m2-10", text: "Deterministic Push Down Automata", tutorial: true },
+              { id: "m2-11", text: "Non-Deterministic Push Down Automata", tutorial: true },
               { id: "m2-12", text: "Comparison between DPDA and NPDA" },
               { id: "m2-13", text: "Pumping Lemma for CFG" },
               { id: "m2-14", text: "Closure Properties of CFG" },
@@ -583,10 +676,11 @@
             module: "Module III",
             title: "Turing Machines & Decidability",
             hours: 11,
+            tip: "High emphasis for End-Term: focus on Turing Machine construction, Universal TM, PCP, Halting Problem, Rice Theorem, and Chomsky Hierarchy.",
             topics: [
-              { id: "m3-01", text: "Turing Machine: Definition and Design" },
+              { id: "m3-01", text: "Turing Machine: Definition and Design", tutorial: true },
               { id: "m3-02", text: "Church-Turing Thesis" },
-              { id: "m3-03", text: "State Transition Diagram for Turing Machine" },
+              { id: "m3-03", text: "State Transition Diagram for Turing Machine", tutorial: true },
               { id: "m3-04", text: "Un-restricted Grammar", deleted: true },
               { id: "m3-05", text: "Universal Turing Machine" },
               { id: "m3-06", text: "Combining Turing Machines", deleted: true },
@@ -596,7 +690,7 @@
               { id: "m3-10", text: "Single sided infinite tape TMs", deleted: true },
               { id: "m3-11", text: "Nondeterministic TMs", deleted: true },
               { id: "m3-12", text: "Multi-head TMs", deleted: true },
-              { id: "m3-13", text: "Post Correspondence Problem" },
+              { id: "m3-13", text: "Post Correspondence Problem", tutorial: true },
               { id: "m3-14", text: "Halting Problem" },
               { id: "m3-15", text: "Enumerability of TMs", deleted: true },
               { id: "m3-16", text: "Acceptability of TMs", deleted: true },
@@ -611,9 +705,10 @@
             module: "Module IV",
             title: "Computational Complexity & Probabilistic / Modern Models",
             hours: 10,
+            tip: "Focus on fundamental concepts: Reductions, P, NP, NP-Completeness (covered in Additional LMS Tutorial Sheets), NP-Hardness, PSA, and Markov Chain Model.",
             topics: [
               { id: "m4-01", text: "Computational Complexity: The concept of a reduction" },
-              { id: "m4-02", text: "P, NP, and NP-completeness" },
+              { id: "m4-02", text: "P, NP, and NP-completeness", tutorial: true },
               { id: "m4-03", text: "NP-Hardness" },
               { id: "m4-04", text: "The Cook-Levin Theorem", deleted: true },
               { id: "m4-05", text: "Space Complexity Classes (PSPACE and NPSPACE)", deleted: true },
@@ -737,86 +832,6 @@
             ]
           }
         ]
-      },
-      {
-        id: "mlops",
-        name: "MLOps",
-        subtitle: "SCSE3040 Machine Learning Operations",
-        modules: [
-          {
-            id: "mlops-m1",
-            module: "Module I",
-            title: "Introduction to MLOps, Data Foundations and Data Cascades",
-            hours: 8,
-            topics: [
-              { id: "mlops-m1-01", text: "History and evolution of MLOps" },
-              { id: "mlops-m1-02", text: "Core principles and lifecycle of production machine learning" },
-              { id: "mlops-m1-03", text: "DevOps to MLOps: bridging Data Science, DevOps and Engineering roles" },
-              { id: "mlops-m1-04", text: "Machine learning bridge: model families, train/test methodology, evaluation metrics, model artifacts" },
-              { id: "mlops-m1-05", text: "AutoML (demonstration)" },
-              { id: "mlops-m1-06", text: "Data Cascades in high-stakes AI: physical-world brittleness, domain drift, goodness-of-fit versus goodness-of-data" },
-              { id: "mlops-m1-07", text: "Data collection, ingestion and schema validation" },
-              { id: "mlops-m1-08", text: "Version control philosophy: Git and collaborative workflows" },
-              { id: "mlops-m1-09", text: "Data versioning with DVC" }
-            ]
-          },
-          {
-            id: "mlops-m2",
-            module: "Module II",
-            title: "Software Engineering, Experiment Tracking and Model Serving",
-            hours: 8,
-            topics: [
-              { id: "mlops-m2-01", text: "Software development paradigms for ML applications: OOP, project structuring, code refactoring" },
-              { id: "mlops-m2-02", text: "Configuration management with YAML" },
-              { id: "mlops-m2-03", text: "Software testing for ML with pytest" },
-              { id: "mlops-m2-04", text: "Experiment tracking: logging parameters, metrics and artifacts" },
-              { id: "mlops-m2-05", text: "Experiment management with MLflow (local SQLite-backed tracking server)" },
-              { id: "mlops-m2-06", text: "MLflow Model Registry and model lifecycle management" },
-              { id: "mlops-m2-07", text: "Model serving fundamentals: REST architecture, JSON payloads, HTTP methods" },
-              { id: "mlops-m2-08", text: "Native serving with mlflow models serve" },
-              { id: "mlops-m2-09", text: "Building model APIs with FastAPI" },
-              { id: "mlops-m2-10", text: "ML API deployment on cloud platforms: overview of AWS (SageMaker) and GCP (Vertex AI)" },
-              { id: "mlops-m2-11", text: "Practical no-cost deployment paths" }
-            ]
-          },
-          {
-            id: "mlops-m3",
-            module: "Module III",
-            title: "Containerization and Multi-Service Orchestration",
-            hours: 7,
-            topics: [
-              { id: "mlops-m3-01", text: "Reproducible environments and the ‘works on my machine’ problem" },
-              { id: "mlops-m3-02", text: "Containers versus virtual machines" },
-              { id: "mlops-m3-03", text: "Container images, layers and the Dockerfile" },
-              { id: "mlops-m3-04", text: "Containerizing the ML service" },
-              { id: "mlops-m3-05", text: "Docker networking and volumes" },
-              { id: "mlops-m3-06", text: "Multi-container orchestration with Docker Compose" },
-              { id: "mlops-m3-07", text: "Composing the ML stack: tracking server and model-serving API" },
-              { id: "mlops-m3-08", text: "ML deployment pipeline patterns: data, model and deploy pipelines" },
-              { id: "mlops-m3-09", text: "Logging fundamentals for containerized ML services" },
-              { id: "mlops-m3-10", text: "Kubernetes: conceptual overview of production orchestration (control plane, nodes, pods, scaling)" }
-            ]
-          },
-          {
-            id: "mlops-m4",
-            module: "Module IV",
-            title: "CI/CD Automation, Monitoring and Responsible MLOps",
-            hours: 7,
-            topics: [
-              { id: "mlops-m4-01", text: "CI/CD for machine learning: automated testing, building and deployment" },
-              { id: "mlops-m4-02", text: "Automated tests for data schemas and model input/output" },
-              { id: "mlops-m4-03", text: "YAML-based pipeline structures with GitHub Actions" },
-              { id: "mlops-m4-04", text: "Brief perspective on Jenkins, ArgoCD and GitLab CI" },
-              { id: "mlops-m4-05", text: "Workflow automation with Apache Airflow: DAGs, operators, scheduling" },
-              { id: "mlops-m4-06", text: "Introduction to streaming concepts with Kafka" },
-              { id: "mlops-m4-07", text: "Model monitoring: concept drift versus data drift" },
-              { id: "mlops-m4-08", text: "Drift detection with Evidently AI" },
-              { id: "mlops-m4-09", text: "Unified monitoring: logging drift metrics to MLflow" },
-              { id: "mlops-m4-10", text: "Grafana dashboards (demonstration)" },
-              { id: "mlops-m4-11", text: "Responsible MLOps: bias, ethics and production-readiness audits, Retraining" }
-            ]
-          }
-        ]
       }
     ];
 
@@ -870,6 +885,43 @@
       let activeDone = 0;
       let deleted = 0;
       let hours = 0;
+      if (subject.prepGuide) {
+        const details = document.createElement("details");
+        details.className = "prep-details";
+
+        const summary = document.createElement("summary");
+        summary.textContent = subject.prepGuide.title;
+        const hint = document.createElement("span");
+        hint.className = "meta-summary";
+        hint.textContent = "Click to expand";
+        summary.appendChild(hint);
+
+        const body = document.createElement("div");
+        body.className = "prep-body";
+
+        const tutTitle = document.createElement("h3");
+        tutTitle.textContent = "Additional Tutorial Sheets (LMS)";
+        const tutList = document.createElement("ul");
+        for (const item of subject.prepGuide.tutorials) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          tutList.appendChild(li);
+        }
+
+        const rulesTitle = document.createElement("h3");
+        rulesTitle.textContent = "Preparation Guidelines";
+        const rulesList = document.createElement("ul");
+        for (const item of subject.prepGuide.rules) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          rulesList.appendChild(li);
+        }
+
+        body.append(tutTitle, tutList, rulesTitle, rulesList);
+        details.append(summary, body);
+        root.appendChild(details);
+      }
+
       for (const mod of subject.modules) {
         hours += mod.hours;
         for (const t of mod.topics) {
@@ -966,6 +1018,43 @@
         );
       }
 
+      if (subject.prepGuide) {
+        const details = document.createElement("details");
+        details.className = "prep-details";
+
+        const summary = document.createElement("summary");
+        summary.textContent = subject.prepGuide.title;
+        const hint = document.createElement("span");
+        hint.className = "meta-summary";
+        hint.textContent = "Click to expand";
+        summary.appendChild(hint);
+
+        const body = document.createElement("div");
+        body.className = "prep-body";
+
+        const tutTitle = document.createElement("h3");
+        tutTitle.textContent = "Additional Tutorial Sheets (LMS)";
+        const tutList = document.createElement("ul");
+        for (const item of subject.prepGuide.tutorials) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          tutList.appendChild(li);
+        }
+
+        const rulesTitle = document.createElement("h3");
+        rulesTitle.textContent = "Preparation Guidelines";
+        const rulesList = document.createElement("ul");
+        for (const item of subject.prepGuide.rules) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          rulesList.appendChild(li);
+        }
+
+        body.append(tutTitle, tutList, rulesTitle, rulesList);
+        details.append(summary, body);
+        root.appendChild(details);
+      }
+
       for (const mod of subject.modules) {
         const activeTopics = mod.topics.filter((t) => !t.deleted);
         const deletedCount = mod.topics.length - activeTopics.length;
@@ -1023,6 +1112,14 @@
         header.append(titleGroup, controls);
         card.appendChild(header);
 
+        if (mod.tip) {
+          const tip = document.createElement("div");
+          tip.className = "module-tip";
+          tip.innerHTML = `<strong>Prep tip:</strong> `;
+          tip.appendChild(document.createTextNode(mod.tip));
+          card.appendChild(tip);
+        }
+
         if (visibleTopics.length === 0) {
           const empty = document.createElement("div");
           empty.className = "empty-state";
@@ -1063,6 +1160,11 @@
               const tag = document.createElement("span");
               tag.className = "deleted-tag";
               tag.textContent = "Deleted Syllabus";
+              label.appendChild(tag);
+            } else if (topic.tutorial) {
+              const tag = document.createElement("span");
+              tag.className = "tutorial-tag";
+              tag.textContent = "Tutorial Sheet";
               label.appendChild(tag);
             }
 
@@ -1111,4 +1213,5 @@
     render();
   </script>
 </body>
+
 </html>
