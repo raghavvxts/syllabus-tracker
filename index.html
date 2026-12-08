@@ -885,43 +885,6 @@
       let activeDone = 0;
       let deleted = 0;
       let hours = 0;
-      if (subject.prepGuide) {
-        const details = document.createElement("details");
-        details.className = "prep-details";
-
-        const summary = document.createElement("summary");
-        summary.textContent = subject.prepGuide.title;
-        const hint = document.createElement("span");
-        hint.className = "meta-summary";
-        hint.textContent = "Click to expand";
-        summary.appendChild(hint);
-
-        const body = document.createElement("div");
-        body.className = "prep-body";
-
-        const tutTitle = document.createElement("h3");
-        tutTitle.textContent = "Additional Tutorial Sheets (LMS)";
-        const tutList = document.createElement("ul");
-        for (const item of subject.prepGuide.tutorials) {
-          const li = document.createElement("li");
-          li.textContent = item;
-          tutList.appendChild(li);
-        }
-
-        const rulesTitle = document.createElement("h3");
-        rulesTitle.textContent = "Preparation Guidelines";
-        const rulesList = document.createElement("ul");
-        for (const item of subject.prepGuide.rules) {
-          const li = document.createElement("li");
-          li.textContent = item;
-          rulesList.appendChild(li);
-        }
-
-        body.append(tutTitle, tutList, rulesTitle, rulesList);
-        details.append(summary, body);
-        root.appendChild(details);
-      }
-
       for (const mod of subject.modules) {
         hours += mod.hours;
         for (const t of mod.topics) {
